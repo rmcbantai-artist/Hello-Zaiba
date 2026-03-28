@@ -1,0 +1,175 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Zaiba ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(to bottom, #0f172a, #1e293b);
+  color: white;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.section {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 1s ease;
+}
+
+.section.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+button {
+  padding: 12px 22px;
+  font-size: 16px;
+  border: none;
+  border-radius: 25px;
+  background: pink;
+  color: black;
+  cursor: pointer;
+  margin: 10px;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.1);
+}
+
+.hidden {
+  display: none;
+  margin-top: 20px;
+  font-size: 18px;
+}
+
+/* Floating hearts */
+.heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 20px;
+  animation: floatUp linear infinite;
+  opacity: 0.7;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0); opacity: 0.7; }
+  100% { transform: translateY(-120vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="section">
+  <h1 id="typing"></h1>
+</div>
+
+<div class="section">
+  <h1>Zaiba… you’re really special to me ❤️</h1>
+</div>
+
+<div class="section">
+  <h1>You make my days better 😊</h1>
+  <button onclick="reveal1()">Tap here 💖</button>
+  <div id="msg1" class="hidden">
+    Talking to you is my favorite part of the day ✨
+  </div>
+</div>
+
+<div class="section">
+  <h1>Just one more thing…</h1>
+  <button onclick="reveal2()">Click me 🌸</button>
+  <div id="msg2" class="hidden">
+    I just wanted to make you smile, Zaiba 💫
+  </div>
+</div>
+
+<!-- FINAL INTERACTION -->
+<div class="section">
+  <h1>Can I ask you something…? 💖</h1>
+  <button onclick="answer('like')">Do you like me? 😊</button>
+  <button onclick="answer('love')">Do you love me? ❤️</button>
+
+  <div id="response" class="hidden"></div>
+</div>
+
+<script>
+// Typing
+const text = "Hey Zaiba… I made this for you 💖";
+let i = 0;
+function type() {
+  if (i < text.length) {
+    document.getElementById("typing").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(type, 50);
+  }
+}
+type();
+
+// Scroll animation
+const sections = document.querySelectorAll(".section");
+window.addEventListener("scroll", () => {
+  sections.forEach(sec => {
+    const top = sec.getBoundingClientRect().top;
+    if (top < window.innerHeight - 100) {
+      sec.classList.add("show");
+    }
+  });
+});
+
+// Reveal messages
+function reveal1() {
+  document.getElementById("msg1").classList.remove("hidden");
+}
+function reveal2() {
+  document.getElementById("msg2").classList.remove("hidden");
+}
+
+// Answer interaction
+function answer(type) {
+  let text = "";
+
+  if (type === "like") {
+    text = "That honestly makes me really happy 😊";
+  } else if (type === "love") {
+    text = "Okay… now you just made my heart race ❤️✨";
+  }
+
+  const res = document.getElementById("response");
+  res.innerHTML = text;
+  res.classList.remove("hidden");
+}
+
+// Floating hearts
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "❤️";
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 6000);
+}
+
+setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>
